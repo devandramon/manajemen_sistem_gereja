@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 class AttestasiMasukController extends Controller
 {
     public function __construct(
-        private readonly AttestasiService $attestasService
+        private readonly AttestasiService $attestasiService
     ) {}
 
     public function index(Request $request): JsonResponse
@@ -29,7 +29,7 @@ class AttestasiMasukController extends Controller
 
     public function store(StoreAttestasiMasukRequest $request): JsonResponse
     {
-        $attestasi = $this->attestasService->createMasuk($request->validated());
+        $attestasi = $this->attestasiService->createMasuk($request->validated());
 
         return response()->json([
             'message' => 'Attestasi masuk berhasil disimpan.',
